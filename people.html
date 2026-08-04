@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <Kth class="se"></Kth> — AI, Explained Through Science
+  </title>
+  <meta name="description"
+    content="AI-Explain You Science (AI-EYS) — research, training and international conferences that turn AI into practical, teachable knowledge.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd', 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 800: '#1e40af', 900: '#1e3a8a' }
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      cursor: default;
+    }
+
+    a,
+    button {
+      cursor: pointer;
+    }
+
+    .hairline {
+      border-color: #e2e8f0;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 0.75rem;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      border-color: #60a5fa;
+    }
+
+    .media {
+      aspect-ratio: 4 / 3;
+      background: #f1f5f9;
+      display: block;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .media>img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+    }
+
+    .section-pad {
+      padding-top: 3.5rem;
+      padding-bottom: 3.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .section-pad {
+        padding-top: 4.5rem;
+        padding-bottom: 4.5rem;
+      }
+    }
+
+    .section-band {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-image: linear-gradient(to right, #e0e7ff, transparent);
+      border: 1px solid #c7d2fe;
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: 0.375rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      background-color: #1e40af;
+      color: white;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0;
+      z-index: 50;
+      background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+      box-shadow: 0 0 10px rgba(59, 130, 246, .7);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .card,
+      #floating-icon {
+        transition: none;
+      }
+
+      .card:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header id="site-header">
+    <nav aria-label="Primary">
+
+      <a href="index.html" class="logo"><span class="dot">Kth</span>·se</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"
+        aria-controls="navLinks"><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="people.html" class="active">People</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><span class="soon">Blogs<small>coming soon</small></span></li>
+        <li><a href="course.html">Courses</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="deadlock-mystery ctf.html">DEADLOCK MYSTERY CTF</a></li>
+        <li><a href="Society.html">Innovation Club</a></li>
+        <li><a href="contact.html">Contact us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="border-b border-slate-200/80 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
+        <div class="max-w-3xl">
+          <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-brand-900">Meet Our People</h1>
+          <p class="mt-4 text-lg text-slate-600 leading-relaxed">Discover the talented individuals driving our research,
+            innovation, and growth — from our founders and senior research professors to post-docs, research professors,
+            research scientists, junior scientists, technical leadership, and interns.</p>
+        </div>
+        <div class="flex flex-col gap-4 w-full lg:w-auto">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="relative w-full sm:w-72">
+              <label for="search" class="sr-only">Search</label>
+              <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400"
+                xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z" />
+              </svg>
+              <input id="search" type="search" placeholder="Search team members..."
+                class="w-full rounded-lg border-slate-300 bg-white px-4 py-2.5 pl-11 text-base shadow-sm outline-none transition placeholder:text-slate-400 focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+            </div>
+            <div class="relative w-full sm:w-auto">
+              <label for="filter" class="sr-only">Filter by role</label>
+              <select id="filter"
+                class="w-full appearance-none rounded-lg border-slate-300 bg-white px-4 py-2.5 pr-10 text-base shadow-sm outline-none transition focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                <option value="all">All Roles</option>
+                <option value="founders">Founders</option>
+                <option value="senior_professors">Senior Research Professors</option>
+                <option value="research_professors">Research Professors</option>
+                <option value="postdocs">Post-Doctoral Research Fellows</option>
+                <option value="researchers">Research Scientists</option>
+                <option value="juniors">Junior Research Scientists</option>
+                <option value="techLeads">Technical Leadership</option>
+                <option value="interns">Interns</option>
+              </select>
+              <svg class="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400 pointer-events-none"
+                xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="jumpChips" class="mt-8 flex flex-wrap gap-3 items-center"></div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="sec-founders" class="section-pad border-b hairline">
+      <div class="section-band mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-brand-800">Founders</h2><span class="badge"
+          id="count-founders">0 people</span>
+      </div>
+      <div id="grid-founders" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"></div>
+    </section>
+    <section id="sec-senior_professors" class="section-pad border-b hairline">
+      <div class="section-band mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-brand-800">Senior Research Professors</h2><span
+          class="badge" id="count-senior_professors">0 people</span>
+      </div>
+      <div id="grid-senior_professors" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      </div>
+    </section>
+    <section id="sec-research_professors" class="section-pad border-b hairline">
+      <div class="section-band mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-brand-800">Research Professors</h2><span
+          class="badge" id="count-research_professors">0 people</span>
+      </div>
+      <div id="grid-research_professors" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      </div>
+    </section>
+    <section id="sec-postdocs" class="section-pad border-b hairline">
+      <div class="section-band mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-brand-800">Post-Doctoral Research Fellows</h2>
+        <span class="badge" id="count-postdocs">0 people</span>
+      </div>
+      <div id="grid-postdocs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"></div>
+    </section>
+    <section id="sec-researchers" class="section-pad border-b hairline">
+      <div class="section-band mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-brand-800">Research Scientists</h2><span
+          class="badge" id="count-researchers">0 people</span>
+      </div>
+      <div id="grid-researchers" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"></div>
+    </section>
+    <section id="sec-juniors" class="section-pad border-b hairline">
+      <div class="section-band mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-brand-800">Junior Research Scientists</h2><span
+          class="badge" id="count-juniors">0 people</span>
+      </div>
+      <div id="grid-juniors" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"></div>
+    </section>
+    <section id="sec-techLeads" class="section-pad border-b hairline">
+      <div class="section-band mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-brand-800">Technical Leadership and Core
+          Development Team</h2><span class="badge" id="count-techLeads">0 people</span>
+      </div>
+      <div id="grid-techLeads" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"></div>
+    </section>
+    <section id="sec-interns" class="section-pad">
+      <div class="section-band mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-brand-800">Interns</h2><span class="badge"
+          id="count-interns">0 people</span>
+      </div>
+      <div id="grid-interns" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"></div>
+    </section>
+    <p id="emptyState" class="hidden text-center text-slate-500 my-16 text-lg">No team members found. Try a different
+      search or filter.</p>
+  </main>
+
+  <!-- Footer -->
+  <hr class="border-solid-black mt-2" />
+  <footer class="text-gray-600 body-font">
+    <div class="container px-5 py-2 mx-auto flex items-center sm:flex-row flex-col">
+      <a class="flex title-font font-medium items-center md:justify-start justify-center text-gray-900">
+        <img class="h-32" src="./images/Logo_1.jpeg" alt="Loading..." />
+      </a>
+      <p class="text-sm text-gray-500 sm:ml-4 sm:pl-4 sm:border-l-2 sm:border-gray-200 sm:py-2 sm:mt-0 mt-4">
+        © 2026 —
+        <a href="https://aieys.com/" class="text-gray-600 ml-1" rel="noopener noreferrer" target="_blank">AI-EYS</a>
+      </p>
+      <span class="inline-flex sm:ml-auto sm:mt-0 mt-4 justify-center sm:justify-start">
+        <a class="text-gray-500">
+          <svg fill="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            class="w-10 h-10 text-blue-600 p-2 hover:scale-125 hover:duration-500 hover:cursor-pointer"
+            viewBox="0 0 24 24">
+            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path>
+          </svg>
+        </a>
+
+        <a class="ml-3 text-gray-500">
+          <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            class="w-10 h-10 text-blue-600 p-2 hover:scale-125 hover:duration-500 hover:cursor-pointer"
+            viewBox="0 0 24 24">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"></path>
+          </svg>
+        </a>
+        <a class="ml-3 text-gray-500">
+          <svg fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="0"
+            class="w-10 h-10 text-blue-600 p-2 hover:scale-125 hover:duration-500 hover:cursor-pointer"
+            viewBox="0 0 24 24">
+            <path stroke="none"
+              d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path>
+            <circle cx="4" cy="4" r="2" stroke="none"></circle>
+          </svg>
+        </a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    const PLACEHOLDER = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='100%' height='100%' fill='#f1f5f9'/><g fill='#cbd5e1' font-family='Arial, sans-serif' text-anchor='middle'><text x='50%' y='50%' dy='.3em' font-size='22'>Image not found</text></g></svg>`);
+    const enc = (p) => encodeURI(p);
+
+    // ---- DATA (same entries, remapped to new taxonomy) ----
+    const PEOPLE = [
+      // Founders
+      { name: "Asrin Abdollahi", role: "Founder — AI Explain You Science (AIEYS)", group: "founders", href: "./people/asrin.html", img: enc("D:/Kth.se website/assets/images/asrin Abdollahi.jpeg") },
+      { name: "Dr. Inam Ullah Khan", role: "Founder — AIEYS (Senior Member IEEE, Advisor Cisco Community Pakistan)", group: "founders", href: "./people/inam.html", img: enc("D:/Kth.se website/assets/images/dr.inam ullah khan.jpg") },
+
+
+      // Technical Leadership
+      { name: "Muhammad Yaseen Ayub", role: "Chief Innovation Officer — AIEYS", group: "techLeads", href: "./people/MuhammadYaseenAyub.html", img: enc("./images/peoples/yaseen.png") },
+      { name: "Muhammad Daniyal", role: "Core Development Team", group: "techLeads", href: "./people/Daniyal.html", img: enc("./people/img/daniyal.webp") },
+      { name: "Mr. Muhammad Sharjeel", role: "Core Development Team", group: "techLeads", href: "./people/sharjeel.html", img: enc("./people/img/sharjeel.jpeg") },
+
+      // Senior Research Professors (lab founders & senior titles)
+
+      { name: "Prof. Dr. Markus Arthur Launer", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/markus_launer.html", img: enc("./people/img/Markus.jpeg") },
+      { name: "Dr. Thipendra P Singh", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/Dr.Thipendra.P.Singh.html", img: enc("D:/Kth.se website/assets/images/Dr. Thipendra P Singh.jpeg") },
+      { name: "Prof. Dr. Hamed Taherdoost", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/Dr.HamedTaherdoost.html", img: enc("D:/Kth.se website/assets/images/Prof. Dr. Hamed Taherdoost.jpeg") },
+      { name: "Dr. Vüqar Abdullayev", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/Dr.VuqarAbdullayev.html", img: enc("./images/peoples/vugar.webp") },
+      { name: "Dr. Christine Dewi", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/Dr.ChristineDewi.html", img: enc("./images/peoples/christine.jpeg") },
+      { name: "Dr. Sailesh Iyer", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/Dr.Sailesh_Iyer.html", img: enc("./images/peoples/sailesh.jpeg") },
+      { name: "Prof. (Dr.) Shashi Kant Gupta", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/Prof.(Dr.)ShashiKantGupta.html", img: enc("./images/peoples/shashi_gupta.jpeg") },
+      { name: "Dr. Keshav Kaushik", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/Dr.KeshavKaushik.html", img: enc("./images/peoples/keshav-kaushik.jpeg") },
+      { name: "Dr. K. Martin Sagayam", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/Dr.K.Martin_Sagayam.html", img: enc("./images/peoples/martin-sagayam.png") },
+      { name: "Dr. Y. Thiagarajan", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/Dr.Y.Thiagarajan.html", img: enc("./images/peoples/thiagarajan.jpeg") },
+      { name: "Dr. Arun Arora", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/dr_arun_arora_profile.html", img: enc("./images/peoples/Dr_arora.jpeg") },
+      { name: "Dr. Bharat Bhushan ", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/bharat_bhushan.html", img: enc("./images/peoples/Bharat_img.png") },
+
+
+      // Research Professors (renamed from Professors)
+      { name: "Dr. Mariya Ouaissa", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/mariya.html", img: enc("./images/peoples/dr_mariya.webp") },
+      { name: "Dr. Sathish Kumar Selvaperumal", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.SathishKumar.html", img: enc("./images/peoples/Sathish Kumar .jpeg") },
+      { name: "Dr. Tarandeep Kaur Bhatia", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.TarandeepKaurBhatia.html", img: enc("./images/peoples/tarandeep.jpeg") },
+      { name: "Dr. Jawwad Sami Ur Rahman", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.JawwadSamiUrRahman.html", img: enc("./images/peoples/Jawwad.jpeg") },
+      { name: "Prof. Michael Onyema Edeh, PhD", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.MichaelOnyemaEdeh.html", img: enc("./images/peoples/michael-edeh.jpeg") },
+      { name: "Prof. Dr. Inam Ullah", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Prof.Dr.InamUllah.html", img: enc("./images/peoples/Inam Ullah.jpg") },
+      { name: "Prof. Dr. Salma EL HAJJAMI", role: "Research Professor, Ibn Zohr University — AIEYS", group: "research_professors", href: "./people/Prof.Dr.SalmaELHAJJAMI.html", img: enc("./images/peoples/salma-el-hajjami.jpeg") },
+      { name: "Dr. Namreen Asif", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.NamreenAsif.html", img: enc("./images/peoples/Namreen.webp") },
+      { name: "Dr. Shiva Shankar Reddy", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.ShivaShankarReddy.html", img: enc("./images/peoples/shiva.jpeg") },
+      { name: "Dr. Ahthasham Sajid", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.AhthashamSajid.html", img: enc("./images/peoples/ahthasham_sajid.jpeg") },
+      { name: "Dr. Anjum Nazir", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.AnjumNazir.html", img: enc("./images/peoples/anjum_nazir.png") },
+      { name: "Dr. Veerpratap Meena", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.VeerpratapMeena.html", img: enc("./images/peoples/veerpratap_meena.jpeg") },
+      { name: "Dr. Mohammad Shahnawaz Shaikh", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.MohammadShahnawazShaikh.html", img: enc("./images/peoples/Mohammad_shahnawaz_shaikh.jpeg") },
+      { name: "Dr. Shikha Khullar", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.ShikhaKhullar.html", img: enc("./images/peoples/Shikha Khullar.jpeg") },
+      { name: "Dr. Saadullah Farooq Abbasi", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.Saadullah.html", img: enc("./images/peoples/saadullah_farooq_abbasi.jpeg") },
+      { name: "Dr. Muhammad Abul Hassan", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.Muhammad.Abul.Hassan.html", img: enc("./images/peoples/MuhammadAbulHassan.png") },
+
+
+      // Post-Doctoral Research Fellows (add your postdocs here)
+      { name: "Dr. Fatima Zahra Ouariach", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr.FatimaZahraOuariach.html", img: enc("./images/peoples/fatima_zahra_ouariach.jpeg") },
+      { name: "Dr. Soufiane Ouariach", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr.SoufianeOuariach.html", img: enc("./images/peoples/soufiane_ouariach.jpeg") },
+      { name: "Dr. Ghita Ibrahimi", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr.Ghita.Ibrahimi.html", img: enc("./images/peoples/ghita_ibrahimi.jpeg") },
+      { name: "Dr C Kishor Kumar Reddy", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr.CKishorKumarReddy.html", img: enc("./images/peoples/Dr.Kishor.jpeg") },
+      { name: "Dr P.R. Anisha", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr.P.R.Anisha.html", img: enc("./images/peoples/anisha.jpeg") },
+      { name: "Dr. Chaymae Hamieddine", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr.Chaymae.Hamieddine.html", img: enc("./images/peoples/chaymae_hamieddine.jpeg") },
+      { name: "Dr. Chigurupati Ravi Swaroop ", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr.chigurupati_ravi_swaroop.html", img: enc("./images/peoples/chigurupati_ravi_swaroop.jpg") },
+      { name: "Dr. Arun Arora", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/dr_arun_arora_postdoc.html", img: enc("./images/peoples/Dr_arora.jpeg") },
+      { name: "Dr.  Ayesha Heena ", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr.heena.html", img: enc("./people/img/Dr. Heena.jpeg") },
+      { name: "Dr. Muhammad Zeeshan ", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr. Muhammad Zeeshan.html", img: enc("./people/img/Dr.muhammad Zeeshan.jpeg") },
+      { name: "Dr. Binju Saju ", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr Binju.html", img: enc("./people/img/Dr.Binju.jpeg") },
+      { name: "Dr. Amrutha Muralidharan Nair ", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/dr-amrutha.html", img: enc("./people/img/Amruta.jpeg") },
+
+
+      // Research Scientist
+      { name: "Memoona Sadaf", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Memoona.html", img: enc("./images/peoples/memoona.jpg") },
+      { name: "Pir Amad Ali Shah", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/PirAmadAliShah.html", img: enc("./images/peoples/pir_amad_ali_shah.jpeg") },
+      { name: "Dr. Yahya Fikri", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Dr.Yahya_Fikri.html", img: enc("./images/peoples/yahya_fikri.jpeg") },
+      { name: "K. V. S. S. Murthy ", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Dr.kvss_murthy.html", img: enc("./images/peoples/kvss_murthy.jpeg") },
+      { name: "Taminul Islam", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Taminul.Islam.html", img: enc("./images/peoples/taminul.jpeg") },
+      { name: "Hajar Warka", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Hajar_Warka.html", img: enc("./images/peoples/Hajar_Warka.jpg") },
+      { name: "Hassan Warka", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Hassan_Warka.html", img: enc("./images/peoples/Hassan_Warka.jpg") },
+      { name: "Muhammad Tehmasib Ali Tashfeen", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/MuhammadTehmasibAliTashfeen.html", img: enc("./images/peoples/tehmasib.jpeg") },
+      { name: "Hafiz M AttaUllah", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/attaullah.html", img: enc("./images/peoples/Hafiz .webp") },
+      { name: "Bodhisattwa Baidya", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Bodhisattwa.html", img: enc("./images/peoples/Bodhisattwa.png") },
+      { name: "Kankanala Amrutha", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Kankanala.Amrutha.html", img: enc("./images/peoples/amrutha.jpeg") },
+      { name: "Basheer Ahmad", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Basheer.html", img: enc("./images/peoples/Bashir.webp") },
+      { name: "Zaigham Abbas", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Zaigham.html", img: enc("./images/peoples/Zaigham.jpg") },
+      { name: "Misbah Mehboob Awan", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Misbah Mehboob Awan.html", img: enc("./images/peoples/Misbah Mehboob Awan.jpeg") },
+      { name: "Ms. Oroos-Arshi", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Oroos.html", img: enc("./images/peoples/oroos.webp") },
+      { name: "Usman Haider", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Usman.html", img: enc("./images/peoples/Usman.jpg") },
+      { name: "Urwa Sajjad Ahmed Abbasi", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Urwa.html", img: enc("./images/peoples/Urwa1.jpeg") },
+      { name: "Rocky Kumar", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Rocky_profile.html", img: enc("./people/img/rocky.png") },
+
+
+      // Junior Research Scientist
+      { name: "Daniel Alencar Penha Carvalho", role: "Junior Research Scientist — AIEYS", group: "juniors", href: "./people/Daniel_Alencar.html", img: enc("./images/peoples/Daniel.jpeg") },
+      { name: "Munizah Ali", role: "Junior Research Scientist — AIEYS", group: "juniors", href: "./people/Munizah.html", img: enc("./images/peoples/Munizah.jpeg") },
+      { name: "Gourab Das", role: "Junior Research Scientist — AIEYS", group: "juniors", href: "./people/Gourab Das.html", img: enc("./images/peoples/dd.webp") },
+      { name: "Arsham Munawar Gill", role: "Junior Research Scientist — AIEYS", group: "juniors", href: "./people/Arsham_Munawar_Gill.html", img: enc("./images/peoples/arsham.jpg") },
+      { name: "Muhammad Ahmad Ali Qureshi", role: "Junior Research Scientist — AIEYS", group: "juniors", href: "./people/Muhammad_Ahmad_Ali_Qureshi.html", img: enc("./images/peoples/ahmad.jpg") },
+      { name: "Zaheer Abbas", role: "Junior Research Scientist — AIEYS", group: "juniors", href: "./people/Zaheer.html", img: enc("./people/Zaheer .jpg") },
+      { name: "Muhammad Shahmeer Razi", role: "Junior Research Scientist — AIEYS", group: "juniors", href: "./people/Shahmeer.html", img: enc("./people/img/Shahmeer.jpg") },
+      { name: "Akhatar Hussain", role: "Junior Research Scientist — AIEYS", group: "juniors", href: "./people/Akhatar.html", img: enc("./people/img/Akhatar.jpg") },
+      { name: "Abdullah Akbar", role: "Junior Research Scientist — AIEYS", group: "juniors", href: "./people/Abdullah_Akbar.html", img: enc("./images/peoples/Abdullah.jpeg") },
+
+      // Interns
+      { name: "Ms. Reyahin Sadiq", role: "Intern — AIEYS", group: "interns", href: "./people/Reyahin.html", img: enc("./people/img/Reyahin.jpeg") },
+      { name: "Khadija Tariq Awan", role: "Intern — AIEYS", group: "interns", href: "./people/Khadija.html", img: enc("./people/img/Khadija Tariq Awan.png") },
+      { name: "Wajeeh Ahmed", role: "Intern — AIEYS", group: "interns", href: "./people/wajeeh.html", img: enc("./people/img/Wajeeh.jpg") },
+      { name: "Wajida Bano", role: "Intern — AIEYS", group: "interns", href: "./people/Wajida.html", img: enc("./people/img/Wajida.jpg") },
+      { name: "Syeda Noor Ul Ain Bukhari", role: "Intern — AIEYS", group: "interns", href: "./people/Syeda.Noor.Ul.Ain.Bukhari.html", img: enc("./people/img/noor.jpg") },
+      { name: "Malaika Adnan", role: "Intern — AIEYS", group: "interns", href: "./people/Malaika.html", img: enc("./people/img/Malaika.jpeg") },
+      { name: "Muhammad Dawood", role: "Intern — AIEYS", group: "interns", href: "./people/daood.html", img: enc("./people/img/daood.webp") },
+      { name: "Tahoora Amjad", role: "Intern — AIEYS", group: "interns", href: "./people/Tahoora_Amjad.html", img: enc("./people/img/Tahoora.jpeg") },
+      { name: "Saleha Noor", role: "Intern — AIEYS", group: "interns", href: "./people/Saleha_Noor.html", img: enc("./people/img/Saleha.jpeg") },
+      { name: "Minahil Gulnaz", role: "Intern — AIEYS", group: "interns", href: "./people/Minahil_Gulnaz.html", img: enc("./people/img/Minahil.jpeg") },
+      { name: "Areesha Fatima", role: "Intern — AIEYS", group: "interns", href: "./people/Areesha_Fatima.html", img: enc("./people/img/Areesha.jpeg") },
+      { name: "Aleezay Imran", role: "Intern — AIEYS", group: "interns", href: "./people/Aleezay_Imran.html", img: enc("./people/img/Aleezay.jpeg") },
+      { name: "Nimra Tariq", role: "Intern — AIEYS", group: "interns", href: "./people/Nimra_Tariq.html", img: enc("./people/img/Nimra.jpeg") },
+      { name: "Khadija Tul Kubra", role: "Intern — AIEYS", group: "interns", href: "./people/Khadija_Tul_Kubra.html", img: enc("./people/img/Khadija.jpeg") },
+      { name: "Syeda Hunainah Seerat", role: "Intern — AIEYS", group: "interns", href: "./people/Syeda.Hunainah.Seerat.html", img: enc("./people/img/hunainahh_pic.jpeg") },
+      { name: "Dua Zainab", role: "Intern — AIEYS", group: "interns", href: "./people/Dua.Zainab.html", img: enc("./people/img/dua.png") },
+      { name: "Ishmal Iqbal", role: "Intern — AIEYS", group: "interns", href: "./people/Ishmal.Iqbal.html", img: enc("./people/img/ishmal iqbal.jpeg") },
+      { name: "Wajeeha Noor", role: "Intern — AIEYS", group: "interns", href: "./people/Wajeeha.Noor.html", img: enc("./people/img/WajeehaNoor.jpeg") },
+      { name: "Bushra Hamdani", role: "Intern — AIEYS", group: "interns", href: "./people/Bushra.Hamdani.html", img: enc("./people/img/BushraHamdani.jpeg") },
+      { name: "Waseed e Mustafa", role: "Intern — AIEYS", group: "interns", href: "./people/waseed mustafa.html", img: enc("./people/img/waseed pic.jpeg") },
+    ];
+
+    // Elements
+    const grids = {
+      founders: document.getElementById('grid-founders'),
+      senior_professors: document.getElementById('grid-senior_professors'),
+      research_professors: document.getElementById('grid-research_professors'),
+      postdocs: document.getElementById('grid-postdocs'),
+      researchers: document.getElementById('grid-researchers'),
+      juniors: document.getElementById('grid-juniors'),
+      techLeads: document.getElementById('grid-techLeads'),
+      interns: document.getElementById('grid-interns')
+    };
+    const counts = {
+      founders: document.getElementById('count-founders'),
+      senior_professors: document.getElementById('count-senior_professors'),
+      research_professors: document.getElementById('count-research_professors'),
+      postdocs: document.getElementById('count-postdocs'),
+      researchers: document.getElementById('count-researchers'),
+      juniors: document.getElementById('count-juniors'),
+      techLeads: document.getElementById('count-techLeads'),
+      interns: document.getElementById('count-interns')
+    };
+    const sections = {
+      founders: document.getElementById('sec-founders'),
+      senior_professors: document.getElementById('sec-senior_professors'),
+      research_professors: document.getElementById('sec-research_professors'),
+      postdocs: document.getElementById('sec-postdocs'),
+      researchers: document.getElementById('sec-researchers'),
+      juniors: document.getElementById('sec-juniors'),
+      techLeads: document.getElementById('sec-techLeads'),
+      interns: document.getElementById('sec-interns')
+    };
+    const empty = document.getElementById('emptyState');
+    const search = document.getElementById('search');
+    const filter = document.getElementById('filter');
+    const progress = document.getElementById('scrollProgress');
+
+    function cardTemplate(p) {
+      return `<article class="card"><a href="${p.href}" target="_blank" class="media" aria-label="${p.name}"><img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async" width="800" height="600" onerror="this.onerror=null;this.src='${PLACEHOLDER}';"></a><div class="p-5 text-center"><h3 class="text-lg font-bold leading-snug text-slate-900 line-clamp-2">${p.name}</h3><p class="text-sm text-slate-600 line-clamp-2 mt-1">${p.role || ''}</p><div class="mt-5"><a href="${p.href}" target="_blank" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-brand-600 rounded-lg shadow-md transition-colors duration-300 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500">View Profile</a></div></div></article>`;
+    }
+
+    function render() {
+      const q = (search.value || '').trim().toLowerCase();
+      const f = filter.value;
+
+      const order = ['founders', 'senior_professors', 'research_professors', 'postdocs', 'researchers', 'juniors', 'techLeads', 'interns'];
+      const buckets = { founders: [], senior_professors: [], research_professors: [], postdocs: [], researchers: [], juniors: [], techLeads: [], interns: [] };
+
+      PEOPLE.forEach(p => {
+        const hay = (p.name + ' ' + (p.role || '')).toLowerCase();
+        const matchesText = !q || hay.includes(q);
+        const matchesFilter = (f === 'all') || (p.group === f);
+        if (matchesText && matchesFilter && buckets[p.group]) buckets[p.group].push(p);
+      });
+
+      // Paint
+      order.forEach(key => {
+        if (grids[key]) grids[key].innerHTML = buckets[key].map(cardTemplate).join('');
+        if (counts[key]) counts[key].textContent = `${buckets[key].length} people`;
+      });
+
+      const total = order.reduce((s, k) => s + buckets[k].length, 0);
+      empty.classList.toggle('hidden', total > 0);
+
+      // Show only the matching category when searching; otherwise follow filter
+      order.forEach(key => {
+        const sec = sections[key];
+        if (!sec) return;
+        const show = q ? (buckets[key].length > 0) : (f === 'all' || key === f);
+        sec.classList.toggle('hidden', !show);
+      });
+
+      // Update URL params for deep-linking
+      const params = new URLSearchParams(location.search);
+      if (q) params.set('q', q); else params.delete('q');
+      if (f && f !== 'all') params.set('cat', f); else params.delete('cat');
+      history.replaceState(null, '', `${location.pathname}${params.toString() ? `?${params}` : ''}${location.hash}`);
+    }
+
+    function updateProgress() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progress.style.width = `${pct}%`;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      // Jump chips
+      const jumpChipsContainer = document.getElementById('jumpChips');
+      const chipData = [
+        { href: '#sec-founders', text: 'Founders' },
+        { href: '#sec-senior_professors', text: 'Senior Research Professors' },
+        { href: '#sec-research_professors', text: 'Research Professors' },
+        { href: '#sec-postdocs', text: 'Post-Doctoral Research Fellows' },
+        { href: '#sec-researchers', text: 'Research Scientists' },
+        { href: '#sec-juniors', text: 'Junior Research Scientists' },
+        { href: '#sec-techLeads', text: 'Technical Leadership' },
+        { href: '#sec-interns', text: 'Interns' }
+      ];
+      if (jumpChipsContainer) {
+        const chipsHTML = chipData.map(chip =>
+          `<a href="${chip.href}" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-brand-100 text-brand-700 hover:bg-brand-600 hover:text-white shadow-sm transition-all duration-300">${chip.text}</a>`
+        ).join('');
+        jumpChipsContainer.innerHTML = `<span class="text-sm font-medium text-slate-600 mr-2 self-center">Jump to:</span>` + chipsHTML;
+      }
+
+      // Mobile menu toggle
+      const menuButton = document.querySelector('[data-collapse-toggle="navbar-default"]');
+      const navbarMenu = document.getElementById('navbar-default');
+      if (menuButton && navbarMenu) {
+        menuButton.addEventListener('click', () => {
+          const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+          menuButton.setAttribute('aria-expanded', String(!isExpanded));
+          navbarMenu.classList.toggle('hidden');
+        });
+      }
+
+      // Deep link params
+      const url = new URL(location.href);
+      const qParam = url.searchParams.get('q') || '';
+      const catParam = url.searchParams.get('cat') || 'all';
+      search.value = qParam;
+      filter.value = ['all', 'founders', 'senior_professors', 'research_professors', 'postdocs', 'researchers', 'juniors', 'techLeads', 'interns'].includes(catParam) ? catParam : 'all';
+
+      render();
+      updateProgress();
+
+      // Listeners
+      let t; search.addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 120); });
+      filter.addEventListener('change', render);
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress);
+
+      // Smooth jump
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+  </script>
+</body>

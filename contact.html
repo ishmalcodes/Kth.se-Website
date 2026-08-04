@@ -1,0 +1,214 @@
+
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><Kth class="se"></Kth> — AI, Explained Through Science</title>
+  <meta name="description" content="AI-Explain You Science (AI-EYS) — research, training and international conferences that turn AI into practical, teachable knowledge.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+      <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                brand: { 50:'#eff6ff', 100:'#dbeafe', 200:'#bfdbfe', 300:'#93c5fd', 400:'#60a5fa', 500:'#3b82f6', 600:'#2563eb', 700:'#1d4ed8', 800:'#1e40af', 900:'#1e3a8a' }
+              },
+            }
+          }
+        }
+      </script>
+      <style>
+        body { cursor: default; }
+        a, button { cursor: pointer; }
+        .hairline { border-color: #e2e8f0; }
+        .card { background-color: white; border-radius: 0.75rem; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px 0 rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; overflow: hidden; }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05); border-color: #60a5fa; }
+        .media { aspect-ratio: 4 / 3; background: #f1f5f9; display: block; border-bottom: 1px solid #e2e8f0; }
+        .media > img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+        .section-pad { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+        @media (min-width: 768px){.section-pad { padding-top: 4.5rem; padding-bottom: 4.5rem; } }
+        .section-band { display: flex; align-items: center; justify-content: space-between; background-image: linear-gradient(to right, #e0e7ff, transparent); border: 1px solid #c7d2fe; border-radius: 0.75rem; padding: 1rem 1.25rem; }
+        .badge { display:inline-flex; align-items:center; gap:.5rem; padding: 0.375rem 1rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 600; background-color: #1e40af; color: white; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+        #scrollProgress { position: fixed; top: 0; left: 0; height: 4px; width: 0; z-index: 50; background: linear-gradient(90deg, #3b82f6, #1d4ed8); box-shadow: 0 0 10px rgba(59, 130, 246,.7); }
+        @media (prefers-reduced-motion: reduce) { .card, #floating-icon { transition: none; } .card:hover { transform: none; } }
+      </style>
+  </head>
+  <body>
+
+          <a href="#main" class="skip-link">Skip to content</a>
+      <header id="site-header">
+    <nav aria-label="Primary">
+
+      <a href="index.html" class="logo"><span class="dot">Kth</span>·se</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" >Home</a></li>
+        <li><a href="about.html" >About us</a></li>
+        <li><a href="people.html"  >People</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><span class="soon">Blogs<small>coming soon</small></span></li>
+        <li><a href="course.html" >Courses</a></li>
+        <li><a href="events.html"  >Events</a></li>
+        <li><a href="deadlock-mystery ctf.html">DEADLOCK MYSTERY CTF</a></li>
+        <li><a href="Society.html">Innovation Club</a></li>
+        <li><a href="contact.html" class="active" >Contact us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+    <!-- Home Section Starts  -->
+    <section class="">
+      <section class="bg-white dark:bg-gray-900">
+        <div class="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
+          <h2
+            class="mb-4 text-4xl tracking-tight font-extrabold text-center text-gray-900 dark:text-white"
+          >
+            Contact Us
+          </h2>
+          <form action="#" class="space-y-8">
+            <div>
+              <label
+                for="email"
+                class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-300"
+                >Your email</label
+              >
+              <input
+                type="email"
+                id="email"
+                class="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500 dark:shadow-sm-light"
+                placeholder="Your Email"
+                required
+              />
+            </div>
+            <div>
+              <label
+                for="subject"
+                class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-300"
+                >Subject</label
+              >
+              <input
+                type="text"
+                id="subject"
+                class="block p-3 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 shadow-sm focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500 dark:shadow-sm-light"
+                placeholder="Let us know how we can help you"
+                required
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label
+                for="message"
+                class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-400"
+                >Your message</label
+              >
+              <textarea
+                id="message"
+                rows="6"
+                class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg shadow-sm border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                placeholder="Leave a comment..."
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="text-white uppercase bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 text-center mr-3 md:mr-0 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+            >
+              Submit
+            </button>
+          </form>
+        </div>
+      </section>
+    </section>
+    <!-- Home Section Ends  -->
+    <hr class="border-solid-black mt-2" />
+    <footer class="text-gray-600 body-font">
+      <div
+        class="container px-5 py-2 mx-auto flex items-center sm:flex-row flex-col"
+      >
+        <a
+          class="flex title-font font-medium items-center md:justify-start justify-center text-gray-900"
+        >
+          <img class="h-32" src="./images/Logo_1.jpeg" alt="Loading..." />
+        </a>
+        <p
+          class="text-sm text-gray-500 sm:ml-4 sm:pl-4 sm:border-l-2 sm:border-gray-200 sm:py-2 sm:mt-0 mt-4"
+        >
+          © 2026 —
+          <a
+            href="https://aieys.com/"
+            class="text-gray-600 ml-1"
+            rel="noopener noreferrer"
+            target="_blank"
+            >AI-EYS</a
+          >
+        </p>
+        <span
+          class="inline-flex sm:ml-auto sm:mt-0 mt-4 justify-center sm:justify-start"
+        >
+          <a class="text-gray-500">
+            <svg
+              fill="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              class="w-10 h-10 text-blue-600 p-2 hover:scale-125 hover:duration-500 hover:cursor-pointer"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"
+              ></path>
+            </svg>
+          </a>
+
+          <a class="ml-3 text-gray-500">
+            <svg
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              class="w-10 h-10 text-blue-600 p-2 hover:scale-125 hover:duration-500 hover:cursor-pointer"
+              viewBox="0 0 24 24"
+            >
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+              <path
+                d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"
+              ></path>
+            </svg>
+          </a>
+          <a class="ml-3 text-gray-500">
+            <svg
+              fill="currentColor"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="0"
+              class="w-10 h-10 text-blue-600 p-2 hover:scale-125 hover:duration-500 hover:cursor-pointer"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke="none"
+                d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"
+              ></path>
+              <circle cx="4" cy="4" r="2" stroke="none"></circle>
+            </svg>
+          </a>
+        </span>
+      </div>
+    </footer>
+    <!-- Footer Section End -->
+    <!-- Scripts  -->
+    <script src="../path/to/flowbite/dist/flowbite.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      type="text/javascript"
+      src="../node_modules/tw-elements/dist/js/tw-elements.umd.min.js"
+    ></script>
+  </body>
+</html>

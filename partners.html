@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="assets/css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><Kth class="se"></Kth> — AI, Explained Through Science</title>
+<meta name="description" content="AI-Explain You Science (AI-EYS) — research, training and international conferences that turn AI into practical, teachable knowledge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+ 
+<style>
+  .partners-page{
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+    font-family: 'Inter', sans-serif;
+    color: #1f2937;
+  }
+  .partners-page h2.page-title{
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    margin-bottom: 32px;
+    color: #111827;
+  }
+  .partners-page p{
+    font-size: 17px;
+    line-height: 1.75;
+    color: #374151;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+  .partners-page a{
+    color: #1d4ed8;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-weight: 500;
+  }
+  .partners-page a:hover{
+    color: #1e3a8a;
+  }
+  .partner-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 20px;
+  }
+  .partner-card{
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+  .partner-card .thumb{
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    background: #ffffff;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .partner-card:hover .thumb{
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.14);
+  }
+  .partner-card .thumb img{
+    max-width: 82%;
+    max-height: 72%;
+    object-fit: contain;
+  }
+  .partner-card .thumb.cover img{
+    max-width: 100%;
+    max-height: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .partner-card .name{
+    text-align: center;
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    color: #111827;
+  }
+  @media (max-width: 768px){
+    .partner-grid{ grid-template-columns: repeat(2, 1fr); }
+    .partners-page h2.page-title{ font-size: 28px; }
+  }
+  @media (max-width: 480px){
+    .partner-grid{ grid-template-columns: 1fr; }
+  }
+
+  /* ===== AIEYS Partnership / Strategic Advantages cards ===== */
+  .aieys .advantages{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .aieys .adv-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 28px;
+  }
+  .aieys .adv-card{
+    position: relative;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 28px 26px 26px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    border: 1px solid #eef0f4;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .aieys .adv-card::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #22c55e, #3b82f6, #6366f1);
+  }
+  .aieys .adv-card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+  }
+  .aieys .adv-card .h4{
+    font-family: 'Inter', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 14px;
+    line-height: 1.35;
+  }
+  .aieys .adv-card p{
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #4b5563;
+    margin: 0 0 16px;
+    text-align: left;
+  }
+  .aieys .adv-card ul.bullet{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .aieys .adv-card ul.bullet li{
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 10px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #2563eb;
+    font-weight: 500;
+  }
+  .aieys .adv-card ul.bullet li::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #3b82f6;
+  }
+  .aieys .adv-card ul.bullet li:last-child{
+    margin-bottom: 0;
+  }
+  @media (max-width: 900px){
+    .aieys .adv-grid{ grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px){
+    .aieys .adv-grid{ grid-template-columns: 1fr; }
+  }
+
+  /* ===== MoU cta panel ===== */
+  .aieys .cta-panel{
+    position: relative;
+    max-width: 1180px;
+    margin: 44px auto 0;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 30px 34px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    border: 1px solid #eef0f4;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .aieys .cta-panel::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #60a5fa, #2563eb);
+  }
+  .aieys .cta-copy{
+    flex: 1 1 420px;
+  }
+  .aieys .cta-copy .h3{
+    font-family: 'Inter', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #111827;
+    margin: 0 0 12px;
+  }
+  .aieys .cta-copy p{
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4b5563;
+    margin: 0 0 8px;
+    text-align: left;
+  }
+  .aieys .cta-actions{
+    flex: 0 0 auto;
+  }
+  .aieys .btn.btn-primary{
+    display: inline-block;
+    background: linear-gradient(180deg, #3b5bdb, #2d3fa8);
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    padding: 14px 26px;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(45, 63, 168, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    white-space: nowrap;
+  }
+  .aieys .btn.btn-primary:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(45, 63, 168, 0.38);
+  }
+
+  /* ===== How-to-join steps ===== */
+  .aieys .steps{
+    max-width: 1180px;
+    margin: 24px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .aieys .step{
+    position: relative;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 26px 24px 22px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    border: 1px solid #eef0f4;
+    overflow: hidden;
+  }
+  .aieys .step::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #60a5fa, #2563eb);
+  }
+  .aieys .step-index{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(180deg, #3b82f6, #2563eb);
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+  .aieys .step-body h5{
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 8px;
+  }
+  .aieys .step-body p{
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #4b5563;
+    margin: 0;
+    text-align: left;
+  }
+  @media (max-width: 900px){
+    .aieys .steps{ grid-template-columns: 1fr; }
+    .aieys .cta-panel{ padding: 26px; }
+  }
+</style>
+</head>
+ 
+<body>
+ 
+    <a href="#main" class="skip-link">Skip to content</a>
+ 
+<header id="site-header">
+  <nav aria-label="Primary">
+ 
+    <a href="index.html" class="logo"><span class="dot">Kth</span>·se</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="people.html">People</a></li>
+      <li><a href="partners.html" class="active">Partners</a></li>
+      <li><span class="soon">Blogs<small>coming soon</small></span></li>
+      <li><a href="course.html">Courses</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="deadlock-mystery ctf.html">DEADLOCK MYSTERY CTF</a></li>
+      <li><a href="Society.html">Innovation Club</a></li>
+      <li><a href="contact.html">Contact us</a></li>
+    </ul>
+  </nav>
+</header>
+ 
+  <main>
+ 
+    <!-- ---------- PARTNERS SECTION (exact original content, reformatted) ---------- -->
+    <section class="partners-page" style="padding-top:150px;">
+ 
+      <h2 class="page-title">PARTNERS</h2>
+ 
+      <p>
+        AIEYS Expands Its Global Partnerships to Enhance Learning Opportunities
+      </p>
+ 
+      <p>
+        AIEYS is proud to announce the continued expansion of its global partnerships to strengthen learning, innovation, and research opportunities. We are pleased to highlight our official collaboration with Protected Consulting as a reseller of
+        <a href="https://www.edx.org/" target="_blank" rel="noopener noreferrer">edX LLC</a>
+        and
+        <a href="https://www.oreilly.com/" target="_blank" rel="noopener noreferrer">O'Reilly Media</a>,
+        alongside strategic alliances with
+        <a href="https://lumesmartearthday.com/celebration-lumesmart-earth-day-2025/" target="_blank" rel="noopener noreferrer">LUMESMART EARTH DAY</a>,
+        the
+        <a href="https://globalcleantechdirectory.com/" target="_blank" rel="noopener noreferrer">GLOBAL CLEANTECH DIRECTORY</a>,
+        and
+        <a href="https://www.creppvtltd.com/" target="_blank" rel="noopener noreferrer">Chinmay Research Education and Publication Private Limited (CREP)</a>.
+      </p>
+ 
+      <p>
+        In a major step forward, AIEYS has further strengthened its global ecosystem through new partnerships with
+        <a href="https://www.netacad.com/" target="_blank" rel="noopener noreferrer">Cisco</a>,
+        <a href="https://christcet.edu.in/" target="_blank" rel="noopener noreferrer">Christ College of Engineering and Technology, India</a>,
+        and
+        <a href="https://tarionix.com/" target="_blank" rel="noopener noreferrer">Tarionix, Austin, Texas, USA</a>,
+        along with the integration of
+        <a href="https://geeks-hub.com/" target="_blank" rel="noopener noreferrer">Geeks Hub</a>
+        into our innovation network and a collaborative bridge with the
+        <a href="https://www.sgs-lincoln.com/" target="_blank" rel="noopener noreferrer">Lincoln Global Postdoctoral &amp; Researcher Programme (L-GPR)</a>.
+      </p>
+ 
+      <p>
+        Together, these collaborations—spanning world-class educational platforms, academic institutions, enterprise technology leaders, high-impact research publishing organizations, and global innovation companies—enable AIEYS to deliver exceptional value and opportunities to our international community of learners, researchers, and professionals.
+      </p>
+ 
+      <p>
+        Our partnership with
+        <a href="https://www.netacad.com/" target="_blank" rel="noopener noreferrer">Cisco</a>,
+        a global leader in networking, cybersecurity, and IT solutions, combined with the academic excellence of
+        <a href="https://christcet.edu.in/" target="_blank" rel="noopener noreferrer">Christ College of Engineering and Technology, India</a>,
+        and the technological innovation of
+        <a href="https://tarionix.com/" target="_blank" rel="noopener noreferrer">Tarionix, Austin, Texas, USA</a>,
+        represents a significant milestone for AIEYS. These collaborations, along with the strong research ecosystem of
+        <a href="https://www.creppvtltd.com/" target="_blank" rel="noopener noreferrer">CREP</a>
+        and the prestigious support framework of
+        <a href="https://www.sgs-lincoln.com/" target="_blank" rel="noopener noreferrer">L-GPR</a>,
+        create a powerful environment for advancing education, research, and technological development.
+      </p>
+ 
+      <p>
+        By integrating
+        <a href="https://www.netacad.com/" target="_blank" rel="noopener noreferrer">Cisco's</a>
+        cutting-edge technologies,
+        <a href="https://www.creppvtltd.com/" target="_blank" rel="noopener noreferrer">CREP's</a>
+        robust research framework, and
+        <a href="https://www.sgs-lincoln.com/" target="_blank" rel="noopener noreferrer">L-GPR's</a>
+        global researcher support, AIEYS is empowering professionals and academics with the skills, knowledge, and institutional backing required to excel in today's rapidly evolving digital and scientific landscape.
+      </p>
+ 
+      <p>
+        These strategic collaborations, combined with our unwavering commitment to innovation and academic excellence, allow AIEYS to provide unparalleled learning and research opportunities. With access to the extensive educational resources of
+        <a href="https://www.edx.org/" target="_blank" rel="noopener noreferrer">edX</a>,
+        <a href="https://www.oreilly.com/" target="_blank" rel="noopener noreferrer">O'Reilly</a>,
+        <a href="https://lumesmartearthday.com/celebration-lumesmart-earth-day-2025/" target="_blank" rel="noopener noreferrer">LUMESMART EARTH DAY</a>,
+        the
+        <a href="https://globalcleantechdirectory.com/" target="_blank" rel="noopener noreferrer">GLOBAL CLEANTECH DIRECTORY</a>,
+        <a href="https://www.netacad.com/" target="_blank" rel="noopener noreferrer">Cisco</a>,
+        <a href="https://christcet.edu.in/" target="_blank" rel="noopener noreferrer">Christ College of Engineering and Technology</a>,
+        <a href="https://tarionix.com/" target="_blank" rel="noopener noreferrer">Tarionix</a>,
+        and the specialized research pathways of
+        <a href="https://www.creppvtltd.com/" target="_blank" rel="noopener noreferrer">CREP</a>
+        and
+        <a href="https://www.sgs-lincoln.com/" target="_blank" rel="noopener noreferrer">L-GPR</a>,
+        AIEYS remains dedicated to equipping learners and scholars with the knowledge, tools, and credentials needed to thrive in an increasingly technology-driven and research-oriented world.
+      </p>
+ 
+      <p>
+        This partnership with Cisco, a global leader in networking, cybersecurity, and IT solutions, alongside our synergy with CREP and L-GPR, marks a significant milestone for AIEYS. By integrating Cisco's cutting-edge technologies, CREP's robust research framework, and L-GPR's prestigious researcher support into our ecosystem, we are empowering professionals and academics with the skills and institutional backing needed to excel in today's fast-evolving digital and scientific landscape.
+      </p>
+ 
+      <p>
+        These strategic collaborations, combined with our unwavering commitment to your success, enable us to provide unparalleled learning and research opportunities. With access to the extensive educational resources of edX, O'Reilly, LUMESMART EARTH DAY, the GLOBAL CLEANTECH DIRECTORY, Cisco, and the specialized research pathways of CREP and L-GPR, AIEYS is dedicated to equipping learners and scholars with the knowledge, tools, and credentials necessary to thrive in an increasingly tech-driven and research-oriented world.
+      </p>
+ 
+      <div class="partner-grid">
+ 
+        <a href="https://protected-consulting.com/" target="_blank" class="partner-card">
+          <div class="thumb cover">
+            <img src="images/protected-consultation.webp" alt="Protected Consulting">
+          </div>
+          <p class="name">Protected Consulting</p>
+        </a>
+ 
+        <a href="https://www.oreilly.com/" target="_blank" class="partner-card">
+          <div class="thumb cover">
+            <img src="images/oreilly.webp" alt="O'Reilly">
+          </div>
+          <p class="name">O'Reilly</p>
+        </a>
+ 
+        <a href="https://www.edx.org/" target="_blank" class="partner-card">
+          <div class="thumb cover">
+            <img src="images/edx.webp" alt="edX">
+          </div>
+          <p class="name">edX</p>
+        </a>
+ 
+        <a href="https://globalcleantechdirectory.com/" target="_blank" class="partner-card">
+          <div class="thumb cover">
+            <img src="images/Global-Logo0.png" alt="GOBAL CLEANTECH DIRECTORY">
+          </div>
+          <p class="name">GOBAL CLEANTECH DIRECTORY</p>
+        </a>
+ 
+        <a href="https://lumesmartearthday.com/celebration-lumesmart-earth-day-2025/" target="_blank" class="partner-card">
+          <div class="thumb cover">
+            <img src="images/earth-logo0.png" alt="LUMESMART EARTH DAY">
+          </div>
+          <p class="name">LUMESMART EARTH DAY</p>
+        </a>
+ 
+        <a href="https://www.netacad.com/" target="_blank" class="partner-card">
+          <div class="thumb cover">
+            <img src="images/Cisco.jpeg" alt="Cisco">
+          </div>
+          <p class="name">Cisco</p>
+        </a>
+ 
+        <a href="https://geeks-hub.com/" target="_blank" class="partner-card">
+          <div class="thumb">
+            <img src="images/Geeks Hub.jpeg" alt="Geeks Hub">
+          </div>
+          <p class="name">Geeks Hub</p>
+        </a>
+ 
+        <a href="https://www.creppvtltd.com/" target="_blank" class="partner-card">
+          <div class="thumb">
+            <img src="images/CREP 1.jpeg" alt="CREP">
+          </div>
+          <p class="name">CREP (Chinmay Research Education and Publication Private Limited)</p>
+        </a>
+ 
+        <a href="https://www.sgs-lincoln.com/" target="_blank" class="partner-card">
+          <div class="thumb">
+            <img src="images/Lincoln uni.jpeg" alt="Lincoln University College">
+          </div>
+          <p class="name">Lincoln University College</p>
+        </a>
+ 
+        <a href="https://tarionix.com/" target="_blank" class="partner-card">
+          <div class="thumb">
+            <img src="images/Tarionix.jpeg" alt="tarionix">
+          </div>
+          <p class="name">Tarionix, Austin, Texas, USA</p>
+        </a>
+ 
+        <a href="https://christcet.edu.in/" target="_blank" class="partner-card">
+          <div class="thumb">
+            <img src="images/ChristCollege.jpeg" alt="Christ College of Engineering and Technology, India">
+          </div>
+          <p class="name">Christ College of Engineering and Technology, India</p>
+        </a>
+ 
+      </div>
+    </section>
+    <!-- ---------- PARTNERS SECTION END ---------- -->
+ 
+    <!-- ===== AIEYS Partnership (MoU) ===== -->
+    <section id="aieys-partnership" class="section aieys">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="text-3xl font-bold text-center mb-8">AIEYS PARTNERSHIP</h2>
+          <p class="text-3xl font-bold text-center mb-8">Memorandum of Understanding (MoU)</p>
+        </div>
+ 
+        <div class="prose">
+          <h3 class="text-3xl font-bold text-center mb-8">AI-Explain You Science (AIEYS) Initiative: Building a Collaborative Ecosystem</h3>
+          <p class="text-left text-lg mb-8 px-4 md:px-12">
+            The AI-Explain You Science (AIEYS) initiative establishes a global network of academic and professional institutions dedicated to advancing joint research and training. By pooling human expertise and state-of-the-art infrastructure, the initiative fosters a collaborative response to global challenges while significantly boosting institutional capabilities.
+          </p>
+          <p class="text-left text-lg mb-8 px-4 md:px-12">
+            Participating researchers benefit from dual-affiliation publication opportunities, ensuring higher visibility and fostering the international partnerships necessary to meet modern academic standards.
+          </p>
+        </div>
+ 
+        <div class="advantages">
+          <h3 class="text-3xl font-bold text-center mb-8">Strategic Advantages of the AI-Explain You Science (AIEYS) Partnership Network</h3>
+ 
+          <div class="adv-grid">
+            <article class="adv-card">
+              <h4 class="h4">1. Global Research Synergy &amp; Collaboration</h4>
+              <p>Transition from isolated research efforts to a high-impact, interconnected global strategy. The AIEYS network bridges the gap between national and international institutions, fostering a robust ecosystem for large-scale, multi-partner research initiatives.</p>
+              <ul class="bullet">
+                <li>bridges the gap between national and international institutions</li>
+                <li>fostering a robust ecosystem for large-scale, multi-partner research initiatives</li>
+              </ul>
+            </article>
+ 
+            <article class="adv-card">
+              <h4 class="h4">2. Curriculum Innovation &amp; Co-Creation</h4>
+              <p>Access a collaborative framework designed to build industry-aligned curricula. Partner institutions can co-develop cutting-edge course modules and share pedagogical best practices, ensuring that academic programs meet the evolving demands of the global workforce and technological landscape.</p>
+              <ul class="bullet">
+                <li>build industry-aligned curricula</li>
+                <li>co-develop cutting-edge course modules</li>
+                <li>share pedagogical best practices</li>
+              </ul>
+            </article>
+ 
+            <article class="adv-card">
+              <h4 class="h4">3. Professional Training &amp; Capacity Building</h4>
+              <p>We provide specialized faculty development initiatives, workshops, and advanced training programs. By equipping researchers and educators with the latest tools in AI, Data Science, and Research Methodology, we bridge the divide between theoretical knowledge and practical, real-world application.</p>
+              <ul class="bullet">
+                <li>specialized faculty development initiatives, workshops, and advanced training programs</li>
+                <li>latest tools in AI, Data Science, and Research Methodology</li>
+              </ul>
+            </article>
+ 
+            <article class="adv-card">
+              <h4 class="h4">4. Strategic Researcher Mobility</h4>
+              <p>Facilitate seamless exchange programs and residencies between partner institutions. This "brain-circulation" model allows researchers to access world-class facilities and specialized expertise, fostering a culture of shared knowledge and international exposure.</p>
+              <ul class="bullet">
+                <li>seamless exchange programs and residencies between partner institutions</li>
+                <li>access world-class facilities and specialized expertise</li>
+              </ul>
+            </article>
+ 
+            <article class="adv-card">
+              <h4 class="h4">5. Interdisciplinary Joint Supervision</h4>
+              <p>Break down academic silos through cross-institutional and interdisciplinary joint supervision. By allowing faculty members to co-mentor scholars across different fields and borders, we cultivate the diverse perspectives necessary to solve complex, modern-day challenges.</p>
+              <ul class="bullet">
+                <li>cross-institutional and interdisciplinary joint supervision</li>
+                <li>co-mentor scholars across different fields and borders</li>
+              </ul>
+            </article>
+ 
+            <article class="adv-card">
+              <h4 class="h4">6. Enhanced Institutional Prestige &amp; Rankings</h4>
+              <p>Collaborative publications, joint certifications, and shared grants significantly boost an institution's bibliographic footprint. This increased visibility directly enhances Global Academic Rankings (QS/THE) and elevates the international reputation of both academic and industrial partners.</p>
+              <ul class="bullet">
+                <li> Collaborative publications, joint certifications, and shared grants</li>
+                <li>enhances Global Academic Rankings (QS/THE)</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+ 
+        <div class="cta-panel">
+          <div class="cta-copy">
+            <h3 class="h3">Memorandum of Understanding (MoU)</h3>
+            <p>You can download the MoU get it signed from your institution head or responsible department for joining us.</p>
+            <p>Just email the signed copy to <a href="mailto:info@aieys.com">info@aieys.com</a> and <a href="mailto:inamullahkhan05@aieys.com">inamullahkhan05@aieys.com</a></p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="./uploads/MoU AI-Explain You Science.docx" download="MoU AI-Explain You Science.docx">AIEYS Partnership MoU</a>
+          </div>
+        </div>
+ 
+        <div id="how-to-join" class="steps">
+          <div class="step">
+            <div class="step-index">1</div>
+            <div class="step-body">
+              <h5>Download</h5>
+              <p>Click "AIEYS Partnership MoU" to download the Word file.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-index">2</div>
+            <div class="step-body">
+              <h5>Review &amp; Sign</h5>
+              <p>Get it signed by your institution head or responsible department.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-index">3</div>
+            <div class="step-body">
+              <h5>Email</h5>
+              <p>Send the signed copy to info@aieys.com and inamullahkhan05@aieys.com.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===== AIEYS Partnership (MoU) End ===== -->
+ 
+    <!-- Footer Section Starts -->
+    <hr class="border-solid-black mt-2">
+    <footer class="text-gray-600 body-font">
+      <div class="container px-5 py-2 mx-auto flex items-center sm:flex-row flex-col">
+        <a class="flex title-font font-medium items-center md:justify-start justify-center text-gray-900">
+          <img class="h-32" src="./images/Logo_1.jpeg" alt="Loading...">
+        </a>
+        <p class="text-sm text-gray-500 sm:ml-4 sm:pl-4 sm:border-l-2 sm:border-gray-200 sm:py-2 sm:mt-0 mt-4">©
+          2026 —
+          <a href="https://aieys.com/" class="text-gray-600 ml-1" rel="noopener noreferrer" target="_blank">AI-EYS</a>
+        </p>
+        <span class="inline-flex sm:ml-auto sm:mt-0 mt-4 justify-center sm:justify-start">
+          <a class="text-gray-500">
+            <svg fill="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              class="w-10 h-10 text-blue-600 p-2 hover:scale-125 hover:duration-500 hover:cursor-pointer" viewBox="0 0 24 24">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path>
+            </svg>
+          </a>
+          <a class="ml-3 text-gray-500">
+            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              class="w-10 h-10 text-blue-600 p-2 hover:scale-125 hover:duration-500 hover:cursor-pointer" viewBox="0 0 24 24">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"></path>
+            </svg>
+          </a>
+          <a class="ml-3 text-gray-500">
+            <svg fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="0"
+              class="w-10 h-10 text-blue-600 p-2 hover:scale-125 hover:duration-500 hover:cursor-pointer" viewBox="0 0 24 24">
+              <path stroke="none" d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path>
+              <circle cx="4" cy="4" r="2" stroke="none"></circle>
+            </svg>
+          </a>
+        </span>
+      </div>
+    </footer>
+    <!-- Footer Section End -->
+ 
+  </main>
+ 
+<!-- Scripts  -->
+<script src="../path/to/flowbite/dist/flowbite.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script type="text/javascript" src="../node_modules/tw-elements/dist/js/tw-elements.umd.min.js"></script>
+ 
+</body>
+</html>

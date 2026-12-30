@@ -316,120 +316,756 @@
 
     // ---- DATA (same entries, remapped to new taxonomy) ----
     const PEOPLE = [
-      // Founders
-      { name: "Asrin Abdollahi", role: "Founder — AI Explain You Science (AIEYS)", group: "founders", href: "./people/asrin.html", img: enc("D:/Kth.se website/assets/images/asrin Abdollahi.jpeg") },
-      { name: "Dr. Inam Ullah Khan", role: "Founder — AIEYS (Senior Member IEEE, Advisor Cisco Community Pakistan)", group: "founders", href: "./people/inam.html", img: enc("D:/Kth.se website/assets/images/dr.inam ullah khan.jpg") },
-
-
-      // Technical Leadership
-      { name: "Muhammad Yaseen Ayub", role: "Chief Innovation Officer — AIEYS", group: "techLeads", href: "./people/MuhammadYaseenAyub.html", img: enc("./images/peoples/yaseen.png") },
-      { name: "Muhammad Daniyal", role: "Core Development Team", group: "techLeads", href: "./people/Daniyal.html", img: enc("./people/img/daniyal.webp") },
-      { name: "Mr. Muhammad Sharjeel", role: "Core Development Team", group: "techLeads", href: "./people/sharjeel.html", img: enc("./people/img/sharjeel.jpeg") },
-
-      // Senior Research Professors (lab founders & senior titles)
-
-      { name: "Prof. Dr. Markus Arthur Launer", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/markus_launer.html", img: enc("./people/img/Markus.jpeg") },
-      { name: "Dr. Thipendra P Singh", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/Dr.Thipendra.P.Singh.html", img: enc("D:/Kth.se website/assets/images/Dr. Thipendra P Singh.jpeg") },
-      { name: "Prof. Dr. Hamed Taherdoost", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/Dr.HamedTaherdoost.html", img: enc("D:/Kth.se website/assets/images/Prof. Dr. Hamed Taherdoost.jpeg") },
-      { name: "Dr. Vüqar Abdullayev", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/Dr.VuqarAbdullayev.html", img: enc("./images/peoples/vugar.webp") },
-      { name: "Dr. Christine Dewi", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/Dr.ChristineDewi.html", img: enc("./images/peoples/christine.jpeg") },
-      { name: "Dr. Sailesh Iyer", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/Dr.Sailesh_Iyer.html", img: enc("./images/peoples/sailesh.jpeg") },
-      { name: "Prof. (Dr.) Shashi Kant Gupta", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/Prof.(Dr.)ShashiKantGupta.html", img: enc("./images/peoples/shashi_gupta.jpeg") },
-      { name: "Dr. Keshav Kaushik", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/Dr.KeshavKaushik.html", img: enc("./images/peoples/keshav-kaushik.jpeg") },
-      { name: "Dr. K. Martin Sagayam", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/Dr.K.Martin_Sagayam.html", img: enc("./images/peoples/martin-sagayam.png") },
-      { name: "Dr. Y. Thiagarajan", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/Dr.Y.Thiagarajan.html", img: enc("./images/peoples/thiagarajan.jpeg") },
-      { name: "Dr. Arun Arora", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/dr_arun_arora_profile.html", img: enc("./images/peoples/Dr_arora.jpeg") },
-      { name: "Dr. Bharat Bhushan ", role: "Senior Research Professor — AIEYS", group: "senior_professors", href: "./people/bharat_bhushan.html", img: enc("./images/peoples/Bharat_img.png") },
-
-
-      // Research Professors (renamed from Professors)
-      { name: "Dr. Mariya Ouaissa", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/mariya.html", img: enc("./images/peoples/dr_mariya.webp") },
-      { name: "Dr. Sathish Kumar Selvaperumal", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.SathishKumar.html", img: enc("./images/peoples/Sathish Kumar .jpeg") },
-      { name: "Dr. Tarandeep Kaur Bhatia", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.TarandeepKaurBhatia.html", img: enc("./images/peoples/tarandeep.jpeg") },
-      { name: "Dr. Jawwad Sami Ur Rahman", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.JawwadSamiUrRahman.html", img: enc("./images/peoples/Jawwad.jpeg") },
-      { name: "Prof. Michael Onyema Edeh, PhD", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.MichaelOnyemaEdeh.html", img: enc("./images/peoples/michael-edeh.jpeg") },
-      { name: "Prof. Dr. Inam Ullah", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Prof.Dr.InamUllah.html", img: enc("./images/peoples/Inam Ullah.jpg") },
-      { name: "Prof. Dr. Salma EL HAJJAMI", role: "Research Professor, Ibn Zohr University — AIEYS", group: "research_professors", href: "./people/Prof.Dr.SalmaELHAJJAMI.html", img: enc("./images/peoples/salma-el-hajjami.jpeg") },
-      { name: "Dr. Namreen Asif", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.NamreenAsif.html", img: enc("./images/peoples/Namreen.webp") },
-      { name: "Dr. Shiva Shankar Reddy", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.ShivaShankarReddy.html", img: enc("./images/peoples/shiva.jpeg") },
-      { name: "Dr. Ahthasham Sajid", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.AhthashamSajid.html", img: enc("./images/peoples/ahthasham_sajid.jpeg") },
-      { name: "Dr. Anjum Nazir", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.AnjumNazir.html", img: enc("./images/peoples/anjum_nazir.png") },
-      { name: "Dr. Veerpratap Meena", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.VeerpratapMeena.html", img: enc("./images/peoples/veerpratap_meena.jpeg") },
-      { name: "Dr. Mohammad Shahnawaz Shaikh", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.MohammadShahnawazShaikh.html", img: enc("./images/peoples/Mohammad_shahnawaz_shaikh.jpeg") },
-      { name: "Dr. Shikha Khullar", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.ShikhaKhullar.html", img: enc("./images/peoples/Shikha Khullar.jpeg") },
-      { name: "Dr. Saadullah Farooq Abbasi", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.Saadullah.html", img: enc("./images/peoples/saadullah_farooq_abbasi.jpeg") },
-      { name: "Dr. Muhammad Abul Hassan", role: "Research Professor — AIEYS", group: "research_professors", href: "./people/Dr.Muhammad.Abul.Hassan.html", img: enc("./images/peoples/MuhammadAbulHassan.png") },
-
-
-      // Post-Doctoral Research Fellows (add your postdocs here)
-      { name: "Dr. Fatima Zahra Ouariach", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr.FatimaZahraOuariach.html", img: enc("./images/peoples/fatima_zahra_ouariach.jpeg") },
-      { name: "Dr. Soufiane Ouariach", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr.SoufianeOuariach.html", img: enc("./images/peoples/soufiane_ouariach.jpeg") },
-      { name: "Dr. Ghita Ibrahimi", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr.Ghita.Ibrahimi.html", img: enc("./images/peoples/ghita_ibrahimi.jpeg") },
-      { name: "Dr C Kishor Kumar Reddy", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr.CKishorKumarReddy.html", img: enc("./images/peoples/Dr.Kishor.jpeg") },
-      { name: "Dr P.R. Anisha", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr.P.R.Anisha.html", img: enc("./images/peoples/anisha.jpeg") },
-      { name: "Dr. Chaymae Hamieddine", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr.Chaymae.Hamieddine.html", img: enc("./images/peoples/chaymae_hamieddine.jpeg") },
-      { name: "Dr. Chigurupati Ravi Swaroop ", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr.chigurupati_ravi_swaroop.html", img: enc("./images/peoples/chigurupati_ravi_swaroop.jpg") },
-      { name: "Dr. Arun Arora", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/dr_arun_arora_postdoc.html", img: enc("./images/peoples/Dr_arora.jpeg") },
-      { name: "Dr.  Ayesha Heena ", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr.heena.html", img: enc("./people/img/Dr. Heena.jpeg") },
-      { name: "Dr. Muhammad Zeeshan ", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr. Muhammad Zeeshan.html", img: enc("./people/img/Dr.muhammad Zeeshan.jpeg") },
-      { name: "Dr. Binju Saju ", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/Dr Binju.html", img: enc("./people/img/Dr.Binju.jpeg") },
-      { name: "Dr. Amrutha Muralidharan Nair ", role: "Post-Doctoral Research Fellow — AIEYS", group: "postdocs", href: "./people/dr-amrutha.html", img: enc("./people/img/Amruta.jpeg") },
-
-
-      // Research Scientist
-      { name: "Memoona Sadaf", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Memoona.html", img: enc("./images/peoples/memoona.jpg") },
-      { name: "Pir Amad Ali Shah", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/PirAmadAliShah.html", img: enc("./images/peoples/pir_amad_ali_shah.jpeg") },
-      { name: "Dr. Yahya Fikri", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Dr.Yahya_Fikri.html", img: enc("./images/peoples/yahya_fikri.jpeg") },
-      { name: "K. V. S. S. Murthy ", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Dr.kvss_murthy.html", img: enc("./images/peoples/kvss_murthy.jpeg") },
-      { name: "Taminul Islam", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Taminul.Islam.html", img: enc("./images/peoples/taminul.jpeg") },
-      { name: "Hajar Warka", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Hajar_Warka.html", img: enc("./images/peoples/Hajar_Warka.jpg") },
-      { name: "Hassan Warka", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Hassan_Warka.html", img: enc("./images/peoples/Hassan_Warka.jpg") },
-      { name: "Muhammad Tehmasib Ali Tashfeen", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/MuhammadTehmasibAliTashfeen.html", img: enc("./images/peoples/tehmasib.jpeg") },
-      { name: "Hafiz M AttaUllah", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/attaullah.html", img: enc("./images/peoples/Hafiz .webp") },
-      { name: "Bodhisattwa Baidya", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Bodhisattwa.html", img: enc("./images/peoples/Bodhisattwa.png") },
-      { name: "Kankanala Amrutha", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Kankanala.Amrutha.html", img: enc("./images/peoples/amrutha.jpeg") },
-      { name: "Basheer Ahmad", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Basheer.html", img: enc("./images/peoples/Bashir.webp") },
-      { name: "Zaigham Abbas", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Zaigham.html", img: enc("./images/peoples/Zaigham.jpg") },
-      { name: "Misbah Mehboob Awan", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Misbah Mehboob Awan.html", img: enc("./images/peoples/Misbah Mehboob Awan.jpeg") },
-      { name: "Ms. Oroos-Arshi", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Oroos.html", img: enc("./images/peoples/oroos.webp") },
-      { name: "Usman Haider", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Usman.html", img: enc("./images/peoples/Usman.jpg") },
-      { name: "Urwa Sajjad Ahmed Abbasi", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Urwa.html", img: enc("./images/peoples/Urwa1.jpeg") },
-      { name: "Rocky Kumar", role: "Research Scientist — AIEYS", group: "researchers", href: "./people/Rocky_profile.html", img: enc("./people/img/rocky.png") },
-
-
-      // Junior Research Scientist
-      { name: "Daniel Alencar Penha Carvalho", role: "Junior Research Scientist — AIEYS", group: "juniors", href: "./people/Daniel_Alencar.html", img: enc("./images/peoples/Daniel.jpeg") },
-      { name: "Munizah Ali", role: "Junior Research Scientist — AIEYS", group: "juniors", href: "./people/Munizah.html", img: enc("./images/peoples/Munizah.jpeg") },
-      { name: "Gourab Das", role: "Junior Research Scientist — AIEYS", group: "juniors", href: "./people/Gourab Das.html", img: enc("./images/peoples/dd.webp") },
-      { name: "Arsham Munawar Gill", role: "Junior Research Scientist — AIEYS", group: "juniors", href: "./people/Arsham_Munawar_Gill.html", img: enc("./images/peoples/arsham.jpg") },
-      { name: "Muhammad Ahmad Ali Qureshi", role: "Junior Research Scientist — AIEYS", group: "juniors", href: "./people/Muhammad_Ahmad_Ali_Qureshi.html", img: enc("./images/peoples/ahmad.jpg") },
-      { name: "Zaheer Abbas", role: "Junior Research Scientist — AIEYS", group: "juniors", href: "./people/Zaheer.html", img: enc("./people/Zaheer .jpg") },
-      { name: "Muhammad Shahmeer Razi", role: "Junior Research Scientist — AIEYS", group: "juniors", href: "./people/Shahmeer.html", img: enc("./people/img/Shahmeer.jpg") },
-      { name: "Akhatar Hussain", role: "Junior Research Scientist — AIEYS", group: "juniors", href: "./people/Akhatar.html", img: enc("./people/img/Akhatar.jpg") },
-      { name: "Abdullah Akbar", role: "Junior Research Scientist — AIEYS", group: "juniors", href: "./people/Abdullah_Akbar.html", img: enc("./images/peoples/Abdullah.jpeg") },
-
-      // Interns
-      { name: "Ms. Reyahin Sadiq", role: "Intern — AIEYS", group: "interns", href: "./people/Reyahin.html", img: enc("./people/img/Reyahin.jpeg") },
-      { name: "Khadija Tariq Awan", role: "Intern — AIEYS", group: "interns", href: "./people/Khadija.html", img: enc("./people/img/Khadija Tariq Awan.png") },
-      { name: "Wajeeh Ahmed", role: "Intern — AIEYS", group: "interns", href: "./people/wajeeh.html", img: enc("./people/img/Wajeeh.jpg") },
-      { name: "Wajida Bano", role: "Intern — AIEYS", group: "interns", href: "./people/Wajida.html", img: enc("./people/img/Wajida.jpg") },
-      { name: "Syeda Noor Ul Ain Bukhari", role: "Intern — AIEYS", group: "interns", href: "./people/Syeda.Noor.Ul.Ain.Bukhari.html", img: enc("./people/img/noor.jpg") },
-      { name: "Malaika Adnan", role: "Intern — AIEYS", group: "interns", href: "./people/Malaika.html", img: enc("./people/img/Malaika.jpeg") },
-      { name: "Muhammad Dawood", role: "Intern — AIEYS", group: "interns", href: "./people/daood.html", img: enc("./people/img/daood.webp") },
-      { name: "Tahoora Amjad", role: "Intern — AIEYS", group: "interns", href: "./people/Tahoora_Amjad.html", img: enc("./people/img/Tahoora.jpeg") },
-      { name: "Saleha Noor", role: "Intern — AIEYS", group: "interns", href: "./people/Saleha_Noor.html", img: enc("./people/img/Saleha.jpeg") },
-      { name: "Minahil Gulnaz", role: "Intern — AIEYS", group: "interns", href: "./people/Minahil_Gulnaz.html", img: enc("./people/img/Minahil.jpeg") },
-      { name: "Areesha Fatima", role: "Intern — AIEYS", group: "interns", href: "./people/Areesha_Fatima.html", img: enc("./people/img/Areesha.jpeg") },
-      { name: "Aleezay Imran", role: "Intern — AIEYS", group: "interns", href: "./people/Aleezay_Imran.html", img: enc("./people/img/Aleezay.jpeg") },
-      { name: "Nimra Tariq", role: "Intern — AIEYS", group: "interns", href: "./people/Nimra_Tariq.html", img: enc("./people/img/Nimra.jpeg") },
-      { name: "Khadija Tul Kubra", role: "Intern — AIEYS", group: "interns", href: "./people/Khadija_Tul_Kubra.html", img: enc("./people/img/Khadija.jpeg") },
-      { name: "Syeda Hunainah Seerat", role: "Intern — AIEYS", group: "interns", href: "./people/Syeda.Hunainah.Seerat.html", img: enc("./people/img/hunainahh_pic.jpeg") },
-      { name: "Dua Zainab", role: "Intern — AIEYS", group: "interns", href: "./people/Dua.Zainab.html", img: enc("./people/img/dua.png") },
-      { name: "Ishmal Iqbal", role: "Intern — AIEYS", group: "interns", href: "./people/Ishmal.Iqbal.html", img: enc("./people/img/ishmal iqbal.jpeg") },
-      { name: "Wajeeha Noor", role: "Intern — AIEYS", group: "interns", href: "./people/Wajeeha.Noor.html", img: enc("./people/img/WajeehaNoor.jpeg") },
-      { name: "Bushra Hamdani", role: "Intern — AIEYS", group: "interns", href: "./people/Bushra.Hamdani.html", img: enc("./people/img/BushraHamdani.jpeg") },
-      { name: "Waseed e Mustafa", role: "Intern — AIEYS", group: "interns", href: "./people/waseed mustafa.html", img: enc("./people/img/waseed pic.jpeg") },
-    ];
+  {
+    "name": "Asrin Abdollahi",
+    "role": "Founder — AI Explain You Science (AIEYS)",
+    "group": "founders",
+    "href": "./people/asrin.html",
+    "img": "./assets/images/asrin%20Abdollahi.jpeg"
+  },
+  {
+    "name": "Dr. Inam Ullah Khan",
+    "role": "Founder — AIEYS (Senior Member IEEE, Advisor Cisco Community Pakistan)",
+    "group": "founders",
+    "href": "./people/inam.html",
+    "img": "./assets/images/dr.inam ullah khan.jpg"
+  },
+  {
+    "name": "Muhammad Yaseen Ayub",
+    "role": "Chief Innovation Officer — AIEYS",
+    "group": "techLeads",
+    "href": "./people/MuhammadYaseenAyub.html",
+    "img": "./assets/images/yaseen.png"
+  },
+  {
+    "name": "Muhammad Daniyal",
+    "role": "Core Development Team",
+    "group": "techLeads",
+    "href": "./people/Daniyal.html",
+    "img": "./assets/images/daniyal.webp"
+  },
+  {
+    "name": "Mr. Muhammad Sharjeel",
+    "role": "Core Development Team",
+    "group": "techLeads",
+    "href": "./people/sharjeel.html",
+    "img": "./assets/images/sharjeel.jpeg"
+  },
+  {
+    "name": "Prof. Dr. Markus Arthur Launer",
+    "role": "Senior Research Professor — AIEYS",
+    "group": "senior_professors",
+    "href": "./people/markus_launer.html",
+    "img": "./assets/images/Markus.jpeg"
+  },
+  {
+    "name": "Dr. Thipendra P Singh",
+    "role": "Senior Research Professor — AIEYS",
+    "group": "senior_professors",
+    "href": "./people/Dr.Thipendra.P.Singh.html",
+    "img": "./assets/images/Dr.%20Thipendra%20P%20Singh.jpeg"
+  },
+  {
+    "name": "Prof. Dr. Hamed Taherdoost",
+    "role": "Senior Research Professor — AIEYS",
+    "group": "senior_professors",
+    "href": "./people/Dr.HamedTaherdoost.html",
+    "img": "./assets/images/Prof. Dr. Hamed Taherdoost.jpeg"
+  },
+  {
+    "name": "Dr. Vüqar Abdullayev",
+    "role": "Senior Research Professor — AIEYS",
+    "group": "senior_professors",
+    "href": "./people/Dr.VüqarAbdullayev.html",
+    "img": "./assets/images/Dr. Vuqar Abdullayev.webp"
+  },
+  {
+    "name": "Dr. Christine Dewi",
+    "role": "Senior Research Professor — AIEYS",
+    "group": "senior_professors",
+    "href": "./people/Dr.ChristineDewi.html",
+    "img": "./assets/images/christine.jpeg"
+  },
+  {
+    "name": "Dr. Sailesh Iyer",
+    "role": "Senior Research Professor — AIEYS",
+    "group": "senior_professors",
+    "href": "./people/Dr.Sailesh_Iyer.html",
+    "img": "./assets/images/sailesh.jpeg"
+  },
+  {
+    "name": "Prof. (Dr.) Shashi Kant Gupta",
+    "role": "Senior Research Professor — AIEYS",
+    "group": "senior_professors",
+    "href": "./people/Prof.(Dr.)ShashiKantGupta.html",
+    "img": "./assets/images/shashi_gupta.jpeg"
+  },
+  {
+    "name": "Dr. Keshav Kaushik",
+    "role": "Senior Research Professor — AIEYS",
+    "group": "senior_professors",
+    "href": "./people/Dr.KeshavKaushik.html",
+    "img": "./assets/images/keshav-kaushik.jpeg"
+  },
+  {
+    "name": "Dr. K. Martin Sagayam",
+    "role": "Senior Research Professor — AIEYS",
+    "group": "senior_professors",
+    "href": "./people/Dr.K.Martin_Sagayam.html",
+    "img": "./assets/images/martin-sagayam.png"
+  },
+  {
+    "name": "Dr. Y. Thiagarajan",
+    "role": "Senior Research Professor — AIEYS",
+    "group": "senior_professors",
+    "href": "./people/Dr.Y.Thiagarajan.html",
+    "img": "./assets/images/thiagarajan.jpeg"
+  },
+  {
+    "name": "Dr. Arun Arora",
+    "role": "Senior Research Professor — AIEYS",
+    "group": "senior_professors",
+    "href": "./people/dr_arun_arora_profile.html",
+    "img": "./assets/images/Dr_arora.jpeg"
+  },
+  {
+    "name": "Dr. Bharat Bhushan ",
+    "role": "Senior Research Professor — AIEYS",
+    "group": "senior_professors",
+    "href": "./people/bharat_bhushan.html",
+    "img": "./assets/images/Bharat_img.png"
+  },
+  {
+    "name": "Dr. Rohit Tanwar ",
+    "role": "Senior Research Professor — AIEYS",
+    "group": "senior_professors",
+    "href": "./people/Rohit Tanwar.html",
+    "img": "./images/peoples/rohit_tanwar.jpeg"
+  },
+  {
+    "name": "Dr. Mariya Ouaissa",
+    "role": "Research Professor — AIEYS",
+    "group": "research_professors",
+    "href": "./people/mariya.html",
+    "img": "./assets/images/dr_mariya.webp"
+  },
+  {
+    "name": "Dr. Sathish Kumar Selvaperumal",
+    "role": "Research Professor — AIEYS",
+    "group": "research_professors",
+    "href": "./people/Dr.SathishKumar.html",
+    "img": "./assets/images/Sathish%20Kumar.jpeg"
+  },
+  {
+    "name": "Dr. Tarandeep Kaur Bhatia",
+    "role": "Research Professor — AIEYS",
+    "group": "research_professors",
+    "href": "./people/Dr.TarandeepKaurBhatia.html",
+    "img": "./assets/images/tarandeep.jpeg"
+  },
+  {
+    "name": "Dr. Jawwad Sami Ur Rahman",
+    "role": "Research Professor — AIEYS",
+    "group": "research_professors",
+    "href": "./people/Dr.JawwadSamiUrRahman.html",
+    "img": "./assets/images/Jawwad.jpeg"
+  },
+  {
+    "name": "Prof. Michael Onyema Edeh, PhD",
+    "role": "Research Professor — AIEYS",
+    "group": "research_professors",
+    "href": "./people/Dr.MichaelOnyemaEdeh.html",
+    "img": "./assets/images/michael-edeh.jpeg"
+  },
+  {
+    "name": "Prof. Dr. Inam Ullah",
+    "role": "Research Professor — AIEYS",
+    "group": "research_professors",
+    "href": "./people/Prof.Dr.InamUllah.html",
+    "img": "./assets/images/Inam%20Ullah.jpg"
+  },
+  {
+    "name": "Prof. Dr. Salma EL HAJJAMI",
+    "role": "Research Professor, Ibn Zohr University — AIEYS",
+    "group": "research_professors",
+    "href": "./people/Prof.Dr.SalmaELHAJJAMI.html",
+    "img": "./assets/images/salma-el-hajjami.jpeg"
+  },
+  {
+    "name": "Dr. Namreen Asif",
+    "role": "Research Professor — AIEYS",
+    "group": "research_professors",
+    "href": "./people/Dr.NamreenAsif.html",
+    "img": "./assets/images/Namreen.webp"
+  },
+  {
+    "name": "Dr. Shiva Shankar Reddy",
+    "role": "Research Professor — AIEYS",
+    "group": "research_professors",
+    "href": "./people/Dr.ShivaShankarReddy.html",
+    "img": "./assets/images/shiva.jpeg"
+  },
+  {
+    "name": "Dr. Ahthasham Sajid",
+    "role": "Research Professor — AIEYS",
+    "group": "research_professors",
+    "href": "./people/Dr.AhthashamSajid.html",
+    "img": "./assets/images/ahthasham_sajid.jpeg"
+  },
+  {
+    "name": "Dr. Anjum Nazir",
+    "role": "Research Professor — AIEYS",
+    "group": "research_professors",
+    "href": "./people/Dr.AnjumNazir.html",
+    "img": "./assets/images/anjum_nazir.png"
+  },
+  {
+    "name": "Dr. Veerpratap Meena",
+    "role": "Research Professor — AIEYS",
+    "group": "research_professors",
+    "href": "./people/Dr.VeerpratapMeena.html",
+    "img": "./assets/images/veerpratap_meena.jpeg"
+  },
+  {
+    "name": "Dr. Mohammad Shahnawaz Shaikh",
+    "role": "Research Professor — AIEYS",
+    "group": "research_professors",
+    "href": "./people/Dr.MohammadShahnawazShaikh.html",
+    "img": "./assets/images/Mohammad_shahnawaz_shaikh.jpeg"
+  },
+  {
+    "name": "Dr. Shikha Khullar",
+    "role": "Research Professor — AIEYS",
+    "group": "research_professors",
+    "href": "./people/Dr.ShikhaKhullar.html",
+    "img": "./assets/images/Shikha%20Khullar.jpeg"
+  },
+  {
+    "name": "Dr. Saadullah Farooq Abbasi",
+    "role": "Research Professor — AIEYS",
+    "group": "research_professors",
+    "href": "./people/Dr.Saadullah.html",
+    "img": "./assets/images/saadullah_farooq_abbasi.jpeg"
+  },
+  {
+    "name": "Dr. Muhammad Abul Hassan",
+    "role": "Research Professor — AIEYS",
+    "group": "research_professors",
+    "href": "./people/Dr.Muhammad.Abul.Hassan.html",
+    "img": "./assets/images/MuhammadAbulHassan.png"
+  },
+  {
+    "name": "Dr. Fatima Zahra Ouariach",
+    "role": "Post-Doctoral Research Fellow — AIEYS",
+    "group": "postdocs",
+    "href": "./people/Dr.FatimaZahraOuariach.html",
+    "img": "./assets/images/fatima_zahra_ouariach.jpeg"
+  },
+  {
+    "name": "Dr. Soufiane Ouariach",
+    "role": "Post-Doctoral Research Fellow — AIEYS",
+    "group": "postdocs",
+    "href": "./people/Dr.SoufianeOuariach.html",
+    "img": "./assets/images/soufiane_ouariach.jpeg"
+  },
+  {
+    "name": "Dr. Ghita Ibrahimi",
+    "role": "Post-Doctoral Research Fellow — AIEYS",
+    "group": "postdocs",
+    "href": "./people/Dr.Ghita.Ibrahimi.html",
+    "img": "./assets/images/ghita_ibrahimi.jpeg"
+  },
+  {
+    "name": "Dr C Kishor Kumar Reddy",
+    "role": "Post-Doctoral Research Fellow — AIEYS",
+    "group": "postdocs",
+    "href": "./people/Dr.CKishorKumarReddy.html",
+    "img": "./assets/images/Dr.Kishor.jpeg"
+  },
+  {
+    "name": "Dr P.R. Anisha",
+    "role": "Post-Doctoral Research Fellow — AIEYS",
+    "group": "postdocs",
+    "href": "./people/Dr.P.R.Anisha.html",
+    "img": "./assets/images/anisha.jpeg"
+  },
+  {
+    "name": "Dr. Chaymae Hamieddine",
+    "role": "Post-Doctoral Research Fellow — AIEYS",
+    "group": "postdocs",
+    "href": "./people/Dr.Chaymae.Hamieddine.html",
+    "img": "./assets/images/chaymae_hamieddine.jpeg"
+  },
+  {
+    "name": "Dr. Chigurupati Ravi Swaroop ",
+    "role": "Post-Doctoral Research Fellow — AIEYS",
+    "group": "postdocs",
+    "href": "./people/Dr.chigurupati_ravi_swaroop.html",
+    "img": "./assets/images/chigurupati_ravi_swaroop.jpg"
+  },
+  {
+    "name": "Dr. Arun Arora",
+    "role": "Post-Doctoral Research Fellow — AIEYS",
+    "group": "postdocs",
+    "href": "./people/dr_arun_arora_postdoc.html",
+    "img": "./assets/images/Dr_arora.jpeg"
+  },
+  {
+    "name": "Dr.  Ayesha Heena ",
+    "role": "Post-Doctoral Research Fellow — AIEYS",
+    "group": "postdocs",
+    "href": "./people/Dr.heena.html",
+    "img": "./assets/images/Dr.%20Heena.jpeg"
+  },
+  {
+    "name": "Dr. Muhammad Zeeshan ",
+    "role": "Post-Doctoral Research Fellow — AIEYS",
+    "group": "postdocs",
+    "href": "./people/Dr. Muhammad Zeeshan.html",
+    "img": "./assets/images/Dr.muhammad%20Zeeshan.jpeg"
+  },
+  {
+    "name": "Dr. Binju Saju ",
+    "role": "Post-Doctoral Research Fellow — AIEYS",
+    "group": "postdocs",
+    "href": "./people/Dr Binju.html",
+    "img": "./assets/images/Dr.Binju.jpeg"
+  },
+  {
+    "name": "Dr. Amrutha Muralidharan Nair ",
+    "role": "Post-Doctoral Research Fellow — AIEYS",
+    "group": "postdocs",
+    "href": "./people/dr-amrutha.html",
+    "img": "./assets/images/Amruta.jpeg"
+  },
+  {
+    "name": "Dr. Tabassum Nahid Sultana ",
+    "role": "Post-Doctoral Research Fellow — AIEYS",
+    "group": "postdocs",
+    "href": "./people/tabassum_naheed.html",
+    "img": "./assets/images/tabasuum_naheed.jpg"
+  },
+  {
+    "name": "Dr. Faisal Rehman ",
+    "role": "Post-Doctoral Research Fellow — AIEYS",
+    "group": "postdocs",
+    "href": "./people/Dr. Faisal Rehman.html",
+    "img": "./assets/images/Dr.%20Faisal%20Rehman.jpg"
+  },
+  {
+    "name": "Dr. Najmuddin M Maroof",
+    "role": "Post-Doctoral Research Fellow — AIEYS",
+    "group": "postdocs",
+    "href": "./people/Dr.najmuddin_m_maroof.html",
+    "img": "./assets/images/dd.webp"
+  },
+  {
+    "name": "Memoona Sadaf",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/Memoona.html",
+    "img": "./assets/images/memoona.jpg"
+  },
+  {
+    "name": "Pir Amad Ali Shah",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/PirAmadAliShah.html",
+    "img": "./assets/images/pir_amad_ali_shah.jpeg"
+  },
+  {
+    "name": "Dr. Yahya Fikri",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/Dr.Yahya_Fikri.html",
+    "img": "./assets/images/yahya_fikri.jpeg"
+  },
+  {
+    "name": "K. V. S. S. Murthy ",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/Dr.kvss_murthy.html",
+    "img": "./assets/images/kvss_murthy.jpeg"
+  },
+  {
+    "name": "Taminul Islam",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/Taminul.Islam.html",
+    "img": "./assets/images/taminul.jpeg"
+  },
+  {
+    "name": "Hajar Warka",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/Hajar_Warka.html",
+    "img": "./assets/images/Hajar_Warka.jpg"
+  },
+  {
+    "name": "Hassan Warka",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/Hassan_Warka.html",
+    "img": "./assets/images/Hassan_Warka.jpg"
+  },
+  {
+    "name": "Muhammad Tehmasib Ali Tashfeen",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/MuhammadTehmasibAliTashfeen.html",
+    "img": "./assets/images/tehmasib.jpeg"
+  },
+  {
+    "name": "Hafiz M AttaUllah",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/attaullah.html",
+    "img": "./assets/images/Hafiz.webp"
+  },
+  {
+    "name": "Bodhisattwa Baidya",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/Bodhisattwa.html",
+    "img": "./assets/images/Bodhisattwa.png"
+  },
+  {
+    "name": "Kankanala Amrutha",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/Kankanala.Amrutha.html",
+    "img": "./assets/images/amrutha.jpeg"
+  },
+  {
+    "name": "Basheer Ahmad",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/Basheer.html",
+    "img": "./assets/images/Bashir.webp"
+  },
+  {
+    "name": "Zaigham Abbas",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/Zaigham.html",
+    "img": "./assets/images/Zaigham.jpg"
+  },
+  {
+    "name": "Misbah Mehboob Awan",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/Misbah Mehboob Awan.html",
+    "img": "./assets/images/Misbah%20Mehboob%20Awan.jpeg"
+  },
+  {
+    "name": "Ms. Oroos-Arshi",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/Oroos.html",
+    "img": "./assets/images/oroos.webp"
+  },
+  {
+    "name": "Usman Haider",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/Usman.html",
+    "img": "./assets/images/Usman.jpg"
+  },
+  {
+    "name": "Urwa Sajjad Ahmed Abbasi",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/Urwa.html",
+    "img": "./assets/images/Urwa1.jpeg"
+  },
+  {
+    "name": "Rocky Kumar",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/Rocky_profile.html",
+    "img": "./assets/images/rocky.png"
+  },
+  {
+    "name": "Sayed Ata Ullah Shah Bukhari",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/Sayed Ata Ullah Shah Bukhari.html",
+    "img": "./assets/images/Sayed%20Muhammad%20Ata%20Ullah%20Shah%20Bukhari%20(1).jpeg"
+  },
+  {
+    "name": "Ms. Amritha Geetha",
+    "role": "Research Scientist — AIEYS",
+    "group": "researchers",
+    "href": "./people/Amritha-Geetha.html",
+    "img": "./people/img/Amritha%20Geetha.jpeg"
+  },
+  {
+    "name": "Daniel Alencar Penha Carvalho",
+    "role": "Junior Research Scientist — AIEYS",
+    "group": "juniors",
+    "href": "./people/Daniel_Alencar.html",
+    "img": "./assets/images/Daniel.jpeg"
+  },
+  {
+    "name": "Munizah Ali",
+    "role": "Junior Research Scientist — AIEYS",
+    "group": "juniors",
+    "href": "./people/Munizah.html",
+    "img": "./assets/images/Munizah.jpeg"
+  },
+  {
+    "name": "Gourab Das",
+    "role": "Junior Research Scientist — AIEYS",
+    "group": "juniors",
+    "href": "./people/Gourab Das.html",
+    "img": "./assets/images/dd.webp"
+  },
+  {
+    "name": "Arsham Munawar Gill",
+    "role": "Junior Research Scientist — AIEYS",
+    "group": "juniors",
+    "href": "./people/Arsham_Munawar_Gill.html",
+    "img": "./assets/images/arsham.jpg"
+  },
+  {
+    "name": "Muhammad Ahmad Ali Qureshi",
+    "role": "Junior Research Scientist — AIEYS",
+    "group": "juniors",
+    "href": "./people/Muhammad_Ahmad_Ali_Qureshi.html",
+    "img": "./assets/images/ahmad.jpg"
+  },
+  {
+    "name": "Zaheer Abbas",
+    "role": "Junior Research Scientist — AIEYS",
+    "group": "juniors",
+    "href": "./people/Zaheer.html",
+    "img": "./assets/images/Zaheer.jpg"
+  },
+  {
+    "name": "Muhammad Shahmeer Razi",
+    "role": "Junior Research Scientist — AIEYS",
+    "group": "juniors",
+    "href": "./people/Shahmeer.html",
+    "img": "./assets/images/Shahmeer.jpg"
+  },
+  {
+    "name": "Akhatar Hussain",
+    "role": "Junior Research Scientist — AIEYS",
+    "group": "juniors",
+    "href": "./people/Akhatar.html",
+    "img": "./assets/images/Akhatar.jpg"
+  },
+  {
+    "name": "Abdullah Akbar",
+    "role": "Junior Research Scientist — AIEYS",
+    "group": "juniors",
+    "href": "./people/Abdullah_Akbar.html",
+    "img": "./assets/images/Abdullah.jpeg"
+  },
+  {
+    "name": "Ms. Reyahin Sadiq",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Reyahin.html",
+    "img": "./assets/images/Reyahin.jpeg"
+  },
+  {
+    "name": "Khadija Tariq Awan",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Khadija.html",
+    "img": "./assets/images/Khadija%20Tariq%20Awan.png"
+  },
+  {
+    "name": "Wajeeh Ahmed",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/wajeeh.html",
+    "img": "./assets/images/Wajeeh.jpg"
+  },
+  {
+    "name": "Wajida Bano",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Wajida.html",
+    "img": "./assets/images/Wajida.jpg"
+  },
+  {
+    "name": "Syeda Noor Ul Ain Bukhari",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Syeda.Noor.Ul.Ain.Bukhari.html",
+    "img": "./assets/images/noor.jpg"
+  },
+  {
+    "name": "Malaika Adnan",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Malaika.html",
+    "img": "./assets/images/Malaika.jpeg"
+  },
+  {
+    "name": "Muhammad Dawood",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/daood.html",
+    "img": "./assets/images/daood.webp"
+  },
+  {
+    "name": "Tahoora Amjad",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Tahoora_Amjad.html",
+    "img": "./assets/images/Tahoora.jpeg"
+  },
+  {
+    "name": "Saleha Noor",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Saleha_Noor.html",
+    "img": "./assets/images/Saleha.jpeg"
+  },
+  {
+    "name": "Minahil Gulnaz",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Minahil_Gulnaz.html",
+    "img": "./assets/images/Minahil.jpeg"
+  },
+  {
+    "name": "Areesha Fatima",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Areesha_Fatima.html",
+    "img": "./assets/images/Areesha.jpeg"
+  },
+  {
+    "name": "Aleezay Imran",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Aleezay_Imran.html",
+    "img": "./assets/images/Aleezay.jpeg"
+  },
+  {
+    "name": "Nimra Tariq",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Nimra_Tariq.html",
+    "img": "./assets/images/Nimra.jpeg"
+  },
+  {
+    "name": "Khadija Tul Kubra",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Khadija_Tul_Kubra.html",
+    "img": "./assets/images/Khadija%20Tariq%20Awan.png"
+  },
+  {
+    "name": "Syeda Hunainah Seerat",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Syeda.Hunainah.Seerat.html",
+    "img": "./assets/images/hunainahh_pic.jpeg"
+  },
+  {
+    "name": "Dua Zainab",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Dua.Zainab.html",
+    "img": "./assets/images/dua.png"
+  },
+  {
+    "name": "Ishmal Iqbal",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Ishmal.Iqbal.html",
+    "img": "./assets/images/ishmal%20iqbal.jpeg"
+  },
+  {
+    "name": "Wajeeha Noor",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Wajeeha.Noor.html",
+    "img": "./assets/images/noor.jpg"
+  },
+  {
+    "name": "Bushra Hamdani",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Bushra.Hamdani.html",
+    "img": "./assets/images/BushraHamdani.jpeg"
+  },
+  {
+    "name": "Waseed e Mustafa",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/waseed mustafa.html",
+    "img": "./assets/images/waseed%20pic.jpeg"
+  },
+  {
+    "name": "Avanni Thakur",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Avani_Thakur.html",
+    "img": "./assets/images/Avvani_Thakurr%20(2).jpg"
+  },
+  {
+    "name": "Syed Ali Hussain",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Syed_Ali_Hussain.html",
+    "img": "./assets/images/Syed_Ali_Hussain.jpg"
+  },
+  {
+    "name": "Mushaf Ali",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Mushaf_Ali.html",
+    "img": "./assets/images/Mushaf_Ali.jpg"
+  },
+  {
+    "name": "Inayat Rahim",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Inayat_Rahim.html",
+    "img": "./assets/images/Inayat_Rahim.jpg"
+  },
+  {
+    "name": "Muhammad Ibrahim",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Muhammad_Ibrahim.html",
+    "img": "./assets/images/Muhammad_Ibrahim.jpg"
+  },
+  {
+    "name": "Muhammad Hamza",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Muhammad_Hamza.html",
+    "img": "./assets/images/Muhammad_Hamza.jpg"
+  },
+  {
+    "name": "Awais Hamayoun",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Awais_Hamayoun.html",
+    "img": "./assets/images/Awais_Hamayoun.jpg"
+  },
+  {
+    "name": "Abdullah Naeem",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Abdullah_Naeem.html",
+    "img": "./assets/images/Abdullah_Naeem.jpg"
+  },
+  {
+    "name": "Muhammad  Komail khawaja",
+    "role": "Intern — AIEYS",
+    "group": "interns",
+    "href": "./people/Muhammad_Komail_Khawaja.html",
+    "img": "./assets/images/Dr.%20Faisal%20Rehman.jpg"
+  }
+];
 
     // Elements
     const grids = {

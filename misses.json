@@ -1,0 +1,22 @@
+{
+  "htmlMisses": [
+    {
+      "line": 334,
+      "text": "{ name: \"Dr. Vüqar Abdullayev\", role: \"Senior Research Professor — AIEYS\", group: \"senior_professors\", href: \"./people/Dr.VuqarAbdullayev.html\", img: enc(\"./images/peoples/vugar.webp\") },"
+    },
+    {
+      "line": 430,
+      "text": "{ name: \"Bushra Hamdani\", role: \"Intern — AIEYS\", group: \"interns\", href: \"./people/Bushra.Hamdani.html\", img: enc(\"./people/img/BushraHamdani.jpeg\") },"
+    }
+  ],
+  "jsMisses": [
+    {
+      "line": 21,
+      "text": "{ name: \"Dr. V\\u00fcqar Abdullayev\", cred: \"PhD, Senior Research Professor\", role: \"Senior Research Professor \\u2014 AIEYS\", group: \"Senior Research Professor\", file: \"Dr.VuqarAbdullayev.html\", img: \"../images/peoples/vugar.webp\", email: \"\", uniEmail: \"\", bio: \"Dr. V\\u00fcqar Abdullayev is a Senior Research Professor at AI-Explain You Science (AIEYS), contributing to research in computer science and AI technologies.\", links: [] },"
+    },
+    {
+      "line": 113,
+      "text": "{ name: \"Bushra Hamdani\", cred: \"Intern\", role: \"Intern \\u2014 AIEYS\", group: \"Intern\", file: \"Bushra.Hamdani.html\", img: \"../people/img/BushraHamdani.jpeg\", email: \"\", uniEmail: \"\", bio: \"Bushra Hamdani is an Intern at AI-Explain You Science (AIEYS), contributing to AI research and innovation.\", links: [] },"
+    }
+  ]
+}
